@@ -395,9 +395,15 @@ h3 {
   font-size: 0.9rem;
 }
 
-.session-entry-link {
-  width: 100%;
+.session-actions {
+  display: grid;
+  gap: 10px;
   margin-top: 16px;
+}
+
+.session-entry-link,
+.session-detail-link {
+  width: 100%;
 }
 
 .status {
