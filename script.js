@@ -6,6 +6,11 @@ const siteConfig = {
       eventDate: "2026-08-01",
       theme: "フィジカルアセスメント",
       description: "呼吸療法に必要な観察、評価、臨床判断につながるフィジカルアセスメントを取り上げます。",
+      speakers: [
+        "堀 竜次｜森ノ宮医療大学 総合リハビリテーション学部 理学療法学科 理学療法士",
+        "河村 知範｜森ノ宮医療大学 総合リハビリテーション学部 理学療法学科 理学療法士",
+        "中村 孝人｜西和医療センター 医師",
+      ],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/mHs9NZZLijcACgr18",
       detailUrl: "lecture-files/session-01.pdf",
@@ -16,6 +21,10 @@ const siteConfig = {
       eventDate: "2026-08-02",
       theme: "コンディショニングとエコー",
       description: "呼吸ケアにおけるコンディショニングと、エコーを活用した評価のポイントを取り上げます。",
+      speakers: [
+        "堀 竜次｜森ノ宮医療大学 総合リハビリテーション学部 理学療法学科 理学療法士",
+        "嶋崎 勇介｜三重大学医学部付属病院 理学療法士",
+      ],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/XU3vvJTb845mLdPw6",
       detailUrl: "lecture-files/session-02.pdf",
@@ -26,9 +35,10 @@ const siteConfig = {
       eventDate: "2026-12-12",
       theme: "酸素療法とトラブルシューティング",
       description: "酸素療法の実践と、現場で起こりやすいトラブルへの対応を整理します。",
+      speakers: ["今後随時更新"],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/uph3GbWN4kFfK7fS7",
-      detailUrl: "lecture-files/session-03.html",
+      detailUrl: "lecture-files/session-03.jpg",
     },
     {
       number: "2026年度 第4回",
@@ -36,6 +46,7 @@ const siteConfig = {
       eventDate: "2027-02-13",
       theme: "人工呼吸器",
       description: "人工呼吸器管理の基礎から、臨床で確認すべき設定や観察項目までを取り上げます。",
+      speakers: ["今後随時更新"],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/VJPg9yB18tazh6te9",
       detailUrl: "lecture-files/session-04.html",
@@ -46,9 +57,10 @@ const siteConfig = {
       eventDate: "2027-02-14",
       theme: "集中治療管理中のリハビリテーション",
       description: "集中治療管理中の患者に対するリハビリテーションの評価、介入、連携を取り上げます。",
+      speakers: ["今後随時更新"],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/gLYddYRCdCwudRmF9",
-      detailUrl: "lecture-files/session-05.html",
+      detailUrl: "lecture-files/session-05.jpg",
     },
   ],
 };
@@ -65,6 +77,17 @@ function getSessionStatus(eventDate) {
   return today > sessionDate ? "開催終了" : "受付中";
 }
 
+function renderSpeakers(speakers) {
+  return `
+    <div class="session-speakers">
+      <div class="session-speakers-title">講師</div>
+      <ul>
+        ${speakers.map((speaker) => `<li>${speaker}</li>`).join("")}
+      </ul>
+    </div>
+  `;
+}
+
 function renderSessions() {
   sessionList.innerHTML = siteConfig.sessions
     .map(
@@ -75,6 +98,7 @@ function renderSessions() {
           <div class="session-date">${session.date}</div>
           <h3 class="session-theme">${session.theme}</h3>
           <p>${session.description}</p>
+          ${renderSpeakers(session.speakers)}
           <div class="session-meta">${session.format}</div>
           <div class="session-actions">
             <a class="button secondary session-detail-link" href="${session.detailUrl}" target="_blank" rel="noopener">
