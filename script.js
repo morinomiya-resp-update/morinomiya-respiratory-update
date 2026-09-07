@@ -60,7 +60,7 @@ const siteConfig = {
       ],
       format: "対面開催｜森ノ宮医療大学｜3学会合同呼吸療法認定士更新点数 25点取得可能",
       formUrl: "https://forms.gle/VJPg9yB18tazh6te9",
-      detailUrl: "lecture-files/session-04.html",
+      detailUrl: "lecture-files/session-04.pdf",
     },
     {
       number: "2026年度 第5回",
